@@ -79,7 +79,7 @@ export default function DashboardLayout({
       <Sidebar>
         <SidebarHeader>
           <MountainSnow className="h-6 w-6 text-primary" />
-          <Link href="/">
+          <Link href="">
             <span>SafarHub</span>
           </Link>
           <SidebarTrigger className="ml-auto" />
@@ -167,33 +167,33 @@ export default function DashboardLayout({
                 <SidebarGroupLabel>My Account</SidebarGroupLabel>
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild tooltip="Dashboard">
-                    <Link href="/dashboard/user">
+                    <Link href="/dashboard/user" className="flex items-center gap-2">
                       <LayoutDashboard />
-                      <span>Dashboard</span>
+                      <SidebarGroupLabel>Dashboard</SidebarGroupLabel>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild tooltip="My Bookings">
-                    <Link href="/dashboard/user/bookings">
+                    <Link href="/dashboard/user/bookings" className="flex items-center gap-2">
                       <Plane />
-                      <span>My Bookings</span>
+                      <SidebarGroupLabel>My Bookings</SidebarGroupLabel>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild tooltip="My Reviews">
-                    <Link href="/dashboard/user/reviews">
+                    <Link href="/dashboard/user/reviews" className="flex items-center gap-2">
                       <Star />
-                      <span>My Reviews</span>
+                      <SidebarGroupLabel>My Reviews</SidebarGroupLabel>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild tooltip="Profile">
-                    <Link href="/dashboard/user/settings">
+                    <Link href="/dashboard/user/settings" className="flex items-center gap-2">
                       <Settings />
-                      <span>Profile</span>
+                      <SidebarGroupLabel>Profile</SidebarGroupLabel>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
