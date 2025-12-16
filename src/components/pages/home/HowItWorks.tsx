@@ -62,8 +62,6 @@
 //   );
 // }
 
-
-
 // 'use client';
 
 // import { motion, useScroll, useTransform } from "framer-motion";
@@ -111,7 +109,6 @@
 //   "M 50 100 A 50 50 0 0 1 100 50",   // Path 4 to 1
 // ];
 
-
 // export default function HowItWorks() {
 //   const targetRef = useRef<HTMLDivElement | null>(null);
 //   const { scrollYProgress } = useScroll({
@@ -136,7 +133,7 @@
 
 //         <div className="relative w-[350px] h-[350px] md:w-[500px] md:h-[500px]">
 //           {/* Central Idea */}
-//            <motion.div 
+//            <motion.div
 //              className="absolute inset-0 flex flex-col items-center justify-center text-center"
 //              style={{ opacity: useTransform(scrollYProgress, [0, 0.1, 0.9, 1], [0, 1, 1, 0])}}
 //            >
@@ -172,8 +169,8 @@
 //                   scale,
 //                 }}
 //               >
-//                 <div 
-//                     className="relative w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full border-4 flex items-center justify-center transition-all duration-300" 
+//                 <div
+//                     className="relative w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full border-4 flex items-center justify-center transition-all duration-300"
 //                     style={{ borderColor: step.color }}
 //                 >
 //                   <div className="absolute inset-0 bg-current opacity-10 rounded-full"></div>
@@ -189,13 +186,6 @@
 //     </section>
 //   );
 // }
-
-
-
-
-
-
-
 
 // 'use client';
 
@@ -243,12 +233,11 @@
 //   const step3Opacity = useTransform(scrollYProgress, [0.5, 0.7], [0, 1]);
 //   const step4Opacity = useTransform(scrollYProgress, [0.75, 0.95], [0, 1]);
 
-
 //   return (
 //     <section id="how-it-works" ref={targetRef} className="relative h-[500vh] bg-gradient-to-l from-teal-50 to-cyan-100 dark:from-slate-900 dark:to-slate-800">
 //       <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden">
 //         <div className="text-center mb-12 absolute top-16 ">
-//           <motion.h2 
+//           <motion.h2
 //   className="font-headline text-4xl font-bold tracking-tight"
 //   initial={{ opacity: 0, y: 20 }}
 //   whileInView={{ opacity: 1, y: 0 }}
@@ -257,7 +246,7 @@
 // >
 //   How It Works
 // </motion.h2>
-//           <motion.p 
+//           <motion.p
 //             className="mt-3 text-lg text-muted-foreground max-w-2xl mx-auto font-body"
 //             style={{ opacity: useTransform(scrollYProgress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]) }}
 //           >
@@ -304,7 +293,7 @@
 //               </CardContent>
 //             </Card>
 //           </motion.div>
-          
+
 //            {/* Step 3 */}
 //            <motion.div className="absolute w-48" style={{ top: '75%', left: '62.5%', transform: 'translate(-50%, -50%)', opacity: step3Opacity }}>
 
@@ -343,7 +332,6 @@
 //   );
 // }
 
-
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -355,7 +343,8 @@ const steps = [
   {
     icon: <Search className="w-8 h-8" />,
     title: "1. Search & Discover",
-    description: "Explore vetted travel agents or browse unique, ready-to-book packages.",
+    description:
+      "Explore vetted travel agents or browse unique, ready-to-book packages.",
   },
   {
     icon: <UserCheck className="w-8 h-8" />,
@@ -400,7 +389,7 @@ export default function HowItWorks() {
       className="relative py-20 bg-gradient-to-l from-teal-50 to-cyan-100 dark:from-slate-900 dark:to-slate-800"
     >
       {/* Header */}
-      <div className="text-center">
+      <div className="text-center md:hidden">
         <motion.h2
           className="font-headline text-4xl font-bold tracking-tight"
           initial={{ opacity: 0, y: 20 }}
@@ -435,7 +424,9 @@ export default function HowItWorks() {
                 <CardTitle className="font-headline text-xl mb-2">
                   {step.title}
                 </CardTitle>
-                <p className="text-muted-foreground text-sm">{step.description}</p>
+                <p className="text-muted-foreground text-sm">
+                  {step.description}
+                </p>
               </CardContent>
             </Card>
           </motion.div>
@@ -444,17 +435,51 @@ export default function HowItWorks() {
 
       {/* ------------ DESKTOP VIEW (Horizontal Timeline) ------------ */}
       <div className="hidden md:block h-[500vh] relative">
-        <div className="sticky top-0 h-screen flex items-center justify-center">
-          <div className="relative w-full max-w-6xl h-[60vh]">
+        <div className="sticky top-0 h-screen flex flex-col items-center justify-center">
+          <div className="text-center">
+            <motion.h2
+              className="font-headline text-4xl font-bold tracking-tight"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              How It Works
+            </motion.h2>
 
+            <p className="mt-3 text-lg text-muted-foreground">
+              Your journey in 4 easy steps.
+            </p>
+          </div>
+          <div className="relative w-full max-w-6xl h-[60vh]">
             {/* SVG PATH */}
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 400">
-              <motion.path d="M 150 300 L 450 200" stroke="hsl(var(--primary))" strokeWidth="3"
-                fill="none" strokeDasharray="1" style={{ pathLength: path1Length }} />
-              <motion.path d="M 450 200 L 750 300" stroke="hsl(var(--primary))" strokeWidth="3"
-                fill="none" strokeDasharray="1" style={{ pathLength: path2Length }} />
-              <motion.path d="M 750 300 L 1050 200" stroke="hsl(var(--primary))" strokeWidth="3"
-                fill="none" strokeDasharray="1" style={{ pathLength: path3Length }} />
+            <svg
+              className="absolute inset-0 w-full h-full"
+              viewBox="0 0 1200 400"
+            >
+              <motion.path
+                d="M 150 300 L 450 200"
+                stroke="hsl(var(--primary))"
+                strokeWidth="3"
+                fill="none"
+                strokeDasharray="1"
+                style={{ pathLength: path1Length }}
+              />
+              <motion.path
+                d="M 450 200 L 750 300"
+                stroke="hsl(var(--primary))"
+                strokeWidth="3"
+                fill="none"
+                strokeDasharray="1"
+                style={{ pathLength: path2Length }}
+              />
+              <motion.path
+                d="M 750 300 L 1050 200"
+                stroke="hsl(var(--primary))"
+                strokeWidth="3"
+                fill="none"
+                strokeDasharray="1"
+                style={{ pathLength: path3Length }}
+              />
             </svg>
 
             {/* Desktop Cards */}
